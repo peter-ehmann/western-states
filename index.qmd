@@ -1,0 +1,114 @@
+---
+title: "Western States 100 Lottery"
+author: "Peter Ehmann"
+date: '`r Sys.Date()`'
+format:  
+  html:
+    toc: true
+    toc-location: left
+    toc-expand: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: false
+    theme: zephyr
+    grid:
+      sidebar-width: 200px
+      body-width: 1400px
+      margin-width: 100px
+      gutter-width: 1.5rem
+editor: source
+execute: 
+  echo: false
+  message: false
+  warning: false
+  output: asis
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(targets)
+```
+
+# Introduction
+
+Since 1974, the Western States 100 mile endurance event has been held every June in California (except for 2008 and 2020). The race attracts international ultra-runners and is one of the most popular ultramarathons in the world. In a field of 369 runners, 256 can earn a spot on the starting line through a lottery process in December for the following year's race. Each year, entrants must complete a 100k or 100mi qualifying race. The number of tickets you have in the lottery is 2<sup>n-1</sup>, where *n* is the total number of years you have entered the lottery (*n* resets once you are selected).
+
+More details are described on the [race website](https://www.wser.org/lottery/).
+
+This year (2026) I had 16 tickets because it was my 5<sup>th</sup> year entering the lottery.
+
+| Year              | Race                                          | Distance | Time     |
+|-------------------|-----------------------------------------------|----------|----------|
+| [2022][year-2022] | [Massanutten Mountain Trails (VA)][race-2022] | 100mi    | 26:32:42 |
+| [2023][year-2023] | [Twisted Branch (NY)][race-2023]              | 100km    | 19:09:25 |
+| [2024][year-2024] | [Twisted Branch (NY)][race-2024]              | 100km    | 18:24:59 |
+| [2025][year-2025] | [Massanutten Mountain Trails (VA)][race-2025] | 100mi    | 22:38:46 |
+| [2026][year-2026] | [Massanutten Mountain Trails (VA)][race-2026] | 100mi    | 22:26:11 |
+
+[year-2022]: https://www.wser.org/lottery2023.html
+[year-2023]: https://www.wser.org/lottery2024.html
+[year-2024]: https://www.wser.org/lottery2025.html
+[year-2025]: https://www.wser.org/lottery2026.html
+[year-2026]: https://www.wser.org/lottery2027.html
+[race-2022]: ultrasignup.com/event_splits.aspx?did=85872&t=p
+[race-2023]: https://ultrasignup.com/results_event.aspx?did=96985
+[race-2024]: https://ultrasignup.com/results_event.aspx?did=110924
+[race-2025]: https://ultrasignup.com/results_event.aspx?did=120646
+[race-2026]: https://ultrasignup.com/results_event.aspx?did=131464
+
+
+# WS100 2027 Lottery
+
+## Entrants
+
+```{r}
+#| label: entrants-2027
+#| layout: "[[4, 5]]"
+#| layout-valign: center
+tar_read(entrants_2027_table_)
+tar_read(entrants_2027_sankey_)
+```
+
+## Simulation vs. Actual Outcome
+
+I performed 10,000 simulations to approximate the probability of being selected for each ticket count. An exact probability cannot be calculated because once a ticket is selected, every other ticket from that individual is removed from the pool. The results suggest a fair selection process, as the actual number of selected entrants falls within the middle 95% of simulated outcomes (two-tailed).
+
+**Notable Observations**
+
+  - `8 year` applications were the most lucky (50/153 = 32.7%) relative to expecation (26.7%)
+  - `9 year` applicants were the most unlucky (24/68 = 35.3%) relative to expectation (46.3%)
+  - Four `10 year` applications were not selected but were given the first waitlist positions
+
+```{r}
+#| label: simulation-2027
+#| layout: "[[4, 5]]"
+#| layout-valign: center
+tar_read(simulation_2027_table_)
+tar_read(simulation_2027_forest_)
+```
+
+# Historical Trends
+
+I obtained lottery applicant history since 2015 to analyze how the lottery has changed over time. I also performed a simulation for each year's lottery to estimate the probability of being selected based on the number of tickets. 
+
+## Number of Applications
+
+  - bar plot of total applications by year
+  - line plot of applications by group
+
+## Change in Probabilities
+
+  - bar plot showing cumulative probability each year
+  - line plot individual probabilities by group
+
+# Future Projections
+
+I am considering entering more future lotteries. Based on applications 2015-2027, I can project the number of total applications and tickets for 2028-2032 (6yr-10yr).
+
+Assumptions:
+
+  - Estimate new `1 year` applications based on the 2015-2027 trend (linear regression).
+  - For each subseqent "return" year, use the typical attrition rate (e.g., `2 year` applications = 0.5 * `1 year` applications from year prior, `3 year` applications = 0.6 * `2 year` applications * from year prior, etc.). Some runners are selected for the race and some will voluntarily drop out of the lottery.
+
+  
