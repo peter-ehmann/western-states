@@ -17,9 +17,7 @@ format:
       margin-width: 100px
       gutter-width: 1.5rem
     code-links:
-      - text: GitHub Repository
-        icon: github
-        href: https://github.com/peter-ehmann/western-states
+      - repo
 editor: source
 execute: 
   echo: false

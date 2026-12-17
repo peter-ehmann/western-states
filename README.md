@@ -5,7 +5,7 @@ Western States 100 lottery. The race allows 256 of the 369 runners to enter via 
 
 ## Code structure
 
-- `_targets.R` — `targets` pipeline definition
+- `_targets.R` — defines data pipeline.
 - `R/` — pure helper functions, sourced automatically by the pipeline:
   - `ticket_count.R` — reshapes the application/result CSVs into per-year,
     per-group application and ticket counts.
@@ -33,3 +33,14 @@ This renders `index.qmd` into `docs/`. The site is published through the
 
   - Github: https://peter-ehmann.github.io/western-states/
   - Posit Connect: https://peter-ehmann-western-states.share.connect.posit.cloud/
+
+## Improvements
+
+**To do:**
+
+  - change hard coding in Sankey plot axis text
+
+**Nice to have:**
+
+  - Perform analysis on `n_sim` to find the minimum number of simulations to stabilize results
+  - Remove all dependancies on year-specific data (2027) to make the code more generalizable
